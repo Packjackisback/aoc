@@ -9,6 +9,6 @@ while True:
         dic[a] = 1
 print(dic)
 
-sdic = dict(sorted(dic.items(), key=lambda item: item[1], reverse=True))
+sdic = dict(sorted(dic.items(), key=lambda item: item[1], reverse=True)) # remove the reverse for part 1
 
 print(int(sdic.popitem()[0]) * int(sdic.popitem()[0]) * int(sdic.popitem()[0]))
