@@ -15,16 +15,18 @@ insts = ['r', 'o', 'y', 'g', 'b', 'v']
 def solve(guessed, actual):
     if len(guessed) > len(actual):
         return -1
-    if(test(guessed, actual)):
-        return(len(guessed))
-    for letter in insts:
-        m = 9999
-        if(solve(guessed+letter, actual) != -1):
-            m = min(solve(guessed+letter, actual), m)
-        if(m<9999):
-            return m
 
-    return -1
+    if test(guessed, actual):
+        return len(guessed)
+
+    best = -1
+    for letter in insts:
+        result = solve(guessed + letter, actual)
+        if result != -1 and (best == -1 or result < best):
+            best = result
+
+    return best
+
 
 
 def test(guessed, actual):
@@ -42,4 +44,4 @@ with open("4.dat") as f:
     for line in f:
         total += solve("", str(line).strip())
         print(total)
-print("total= " + total)
+print(f"total= {total}")
