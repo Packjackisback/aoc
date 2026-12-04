@@ -2,7 +2,7 @@
 
 n = 0
 
-with open("real.dat") as f:
+with open("3.dat") as f:
     file = f.read().splitlines()
     p = []
     for row in range(len(file)):
