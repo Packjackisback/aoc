@@ -12,36 +12,33 @@ import math
 insts = ['r', 'o', 'y', 'g', 'b', 'v']
 
 
-def solve(guessed, actual):
-    if len(guessed) > len(actual):
-        return -1
+def solve(actual):
+    n = len(actual)
 
-    if test(guessed, actual):
-        return len(guessed)
+    for p in range(1, n + 1):
+        pattern = [None] * p
+        valid = True
 
-    best = -1
-    for letter in insts:
-        result = solve(guessed + letter, actual)
-        if result != -1 and (best == -1 or result < best):
-            best = result
+        for i, char in enumerate(actual):
+            if char == "?":
+                continue
 
-    return best
+            slot = i % p
+            if pattern[slot] is None:
+                pattern[slot] = char
+            elif pattern[slot] != char:
+                valid = False
+                break
 
+        if valid:
+            return p
 
-
-def test(guessed, actual):
-    if(guessed==""): 
-        return False
-    possible = (guessed * math.ceil(len(actual) / len(guessed)))[:len(actual)]
-    for i in range(len(actual)):
-        if possible[i] != actual[i] and actual[i]!="?":
-            return False
-    return True
+    return -1
 
 total = 0
 
 with open("4.dat") as f:
     for line in f:
-        total += solve("", str(line).strip())
+        total += solve(str(line).strip())
         print(total)
 print(f"total= {total}")
