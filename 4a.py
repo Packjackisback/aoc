@@ -18,8 +18,12 @@ def solve(guessed, actual):
     if(test(guessed, actual)):
         return(len(guessed))
     for letter in insts:
+        m = 9999
         if(solve(guessed+letter, actual) != -1):
-            return solve(guessed+letter, actual)
+            m = min(solve(guessed+letter, actual), m)
+        if(m<9999):
+            return m
+
     return -1
 
 
