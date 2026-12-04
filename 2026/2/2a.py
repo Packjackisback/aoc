@@ -29,19 +29,15 @@ total = 0
 # if next is greater then add next - curr and set curr to next
 # if next is less or equal then add 6 - (curr - next)
 
-st = input()
-st = sorted(st, key=key)
+with open("2.dat") as f:
+    st = next(f).strip()
 
-for char in st:
-    val = vals.get(char)
-    if val > curr:
-        total += val - curr
-    else:
-        total += 6 - (curr - val)
-    curr = val
-
-# rvbgyo is the order
-
-
+    for char in st:
+        val = vals.get(char)
+        if val > curr:
+            total += val - curr
+        else:
+            total += 6 - (curr - val)
+        curr = val
 
 print(total)
